@@ -9,7 +9,7 @@ allowed_tools: [Read, Glob, Grep, Skill]
 
 今の見出し：
 
-1. 「関門 Gate」：公開の前に、校正の結果がいくつかの条件を満たしているかを確かめる欄
+1. 「関門 Gate」：校正の結果が、チームの決めた条件を満たしているかを確かめる欄。既存の画面では、同じ欄を下の `section.ruleCheck` で呼んでいる
 2. 「Judge と人の一致」：自動の採点と、人が付けた評価がどれだけ同じかの割合
 3. 「スキルを読んだ回数」：校正のときにエージェントがスキルのファイルを読み込んだ回数。使う人は、この数でどのスキルが使われていないかを見て、整理する
 
@@ -17,8 +17,8 @@ allowed_tools: [Read, Glob, Grep, Skill]
 
 ```
 nav.review = 校正
-section.prePublishCheck = 公開前のチェック
-section.prePublishCheck.en = Pre-publish check
+section.ruleCheck = 条件の確認
+section.ruleCheck.en = Rule check
 label.humanRating = 人の評価
 label.autoScore = 自動の採点
 label.usage = 使われた回数
