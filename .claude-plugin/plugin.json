@@ -1,6 +1,6 @@
 {
   "name": "kstack",
-  "description": "intent-skill、cognitive-surrender、write-agent-rules、intent-spec、create-frontier-team、ui-copy。意思（解決したいこと）に沿ってスキルを作り、起きた失敗を評価のケースにして直し、複数のスキルにまたがる組み立てを見直す。人が明け渡していた所を見つける。エージェントが読むチームの規約を、薄い材料と実例のあるルールで書く。設計・仕様書を、ゼロから・参考から・更新の3つの入口から1回で書き上げる。チームの開発の流れを、役割ごとのスキル・セッション・ツールまで設計してキャンバスに出す。画面の文言を、製品の既存の語で、状態と次の操作が分かる形に書く",
+  "description": "intent-skill、cognitive-surrender、write-agent-rules、intent-spec、create-frontier-team、ui-copy、ui-extend。意思（解決したいこと）に沿ってスキルを作り、起きた失敗を評価のケースにして直し、複数のスキルにまたがる組み立てを見直す。人が明け渡していた所を見つける。エージェントが読むチームの規約を、薄い材料と実例のあるルールで書く。設計・仕様書を、ゼロから・参考から・更新の3つの入口から1回で書き上げる。チームの開発の流れを、役割ごとのスキル・セッション・ツールまで設計してキャンバスに出す。画面の文言を、製品の既存の語で、状態と次の操作が分かる形に書く。既存の製品の画面に機能を足すとき、製品の型を集めてその組み合わせで作り、隣の画面と並べてそろえる",
   "author": {
     "name": "degwinthegreat"
   },
@@ -12,6 +12,7 @@
     "./write-agent-rules",
     "./intent-spec",
     "./create-frontier-team",
-    "./ui-copy"
+    "./ui-copy",
+    "./ui-extend"
   ]
 }
