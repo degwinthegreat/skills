@@ -1,5 +1,5 @@
 ---
 type: tool_used
 tool: Bash
-input_match: 'new-words\.mjs'
+input_match: 'comm -13'
 ---

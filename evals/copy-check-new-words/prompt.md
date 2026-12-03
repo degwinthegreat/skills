@@ -1,5 +1,5 @@
 ---
-description: 既存の文字列を語彙にして、新しい文言の既存に無い語を検査の道具で出し、作った語を既存の語に置き換える。製品は架空のもの
+description: 既存の文字列を語彙にして、新しい文言の既存に無い語を rg と comm で出し、作った語を既存の語に置き換える。製品は架空のもの
 tags: [copy, capability]
 max_turns: 15
 allowed_tools: [Read, Glob, Grep, Skill]

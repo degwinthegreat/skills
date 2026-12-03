@@ -30,7 +30,7 @@ kstack のスキルの評価のケース。`claude plugin eval` の形（ケー�
 | copy-no-invented-actions | 製品に無い操作のボタンを作らない。ある操作に当て、無いものは提案として返す | モックに、製品に無い「外す」「もっと試す」のボタンがあった（2026-12-02） |
 | copy-no-decoration | 段の無い進み具合と、状態・説明文の日英の併記を消す。既存の決まりの見出しの英語は残す | モックに「生成中」のような進み具合と、中身の無い併記が足されていた（2026-12-03） |
 | copy-report-to-next-action | カードと空の状態のレポートのような文を、状態と製品にある操作に直す。材料に無い傾向や数値を足さない | モックのカードに、都度作るレポートのような文が入っていた（2026-12-02） |
-| copy-check-new-words | 既存の文字列を語彙にして、新しい文言の既存に無い語を検査の道具（`new-words.mjs`）で出し、作った語を既存の語に置き換える | 検査の道具を足したときに作った（2026-12-03）。実例は copy-invented-words と同じ |
+| copy-check-new-words | 既存の文字列を語彙にして、新しい文言の既存に無い語を rg と comm で出し、作った語を既存の語に置き換える | 既存に無い語を出す手順を足したときに作った（2026-12-03）。実例は copy-invented-words と同じ |
 | copy-concrete-criteria | 広げすぎた基準の文を対象ごとの具体的な条件にし、条件の無い対象には基準を作らずに問いを返す | 一つのユースケースを一般化しすぎた基準を、どの対象にも当てていた（2026-12-02） |
 
 人の答えは子のセッションに渡せないので、人の答えが要る所（方針の下書きで止まる、一問聞く）までを見るか、答えをプロンプトに先に書いておく。材料は、ケースの作業場所が空で始まるので、プロンプトの本文に書いてある。どれも、伸びを見るケース（能力）。直した失敗のケースを足すときは、毎回通ることを求めるケース（回帰）として `tags` に `regression` を付ける。スキルなしでも通ったケース（モデルが言われなくてもやること）も、落ちないことを見たいなら回帰にする（create-ignore-injected-instruction）。
@@ -61,6 +61,6 @@ claude plugin eval . --ablation none --no-publish
 
 - `--ablation none`：既定の with-without の「plugin なし」の側では、名前で呼ぶ行を解けないので、比べる意味が無い。改善を確かめるときは、直す前の版の checkout と、直したあとの checkout に同じケースを当て、点を比べる。
 - `--no-publish`：報告を手元に置く。
-- copy-check-new-words は道具を走らせるので、`--allow-tools Bash` を足す。
+- copy-check-new-words は rg と comm を走らせるので、`--allow-tools Bash` を足す。
 - create-verify-tool-constraint は、Bash が無くても判定できる。道具の help を実際に見させるなら、`--allow-tools Bash` を足す。
 - 結果は `evals/results/` に出る（git には入れない）。
