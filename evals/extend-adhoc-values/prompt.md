@@ -1,5 +1,5 @@
 ---
-description: 足した物のその場だけの色・文字の大きさ・余白・表の見出しを、製品の既存の役割・段・刻み・表の型に当てる。新しい値を作らない。出典：機能を足したモックで、注意がその画面だけの文字色になり、長い列見出しが2行に折れてほかの列とそろっていなかった（2026-12-03）。製品は架空のものに書き換えた
+description: 足した物のその場だけの色・文字の大きさ・余白・表の見出しを、既存の画面から集めた型（注意の箱・節見出し・表の見出しと数値の列）に当てる。新しい値を作らない。出典：機能を足したモックで、注意がその画面だけの文字色になり、長い列見出しが2行に折れてほかの列とそろっていなかった（2026-12-03）。製品は架空のものに書き換えた
 tags: [extend, capability]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
@@ -17,28 +17,52 @@ allowed_tools: [Read, Glob, Grep, Skill]
   --danger: #b42318;
 }
 /* 余白の刻み：4, 8, 12, 16, 24px */
-/* 文字の段：ページ見出し 22px、節見出し 16px/600、本文 14px、補足・表の見出し 12px */
+h1 { font-size: 22px; }
+h2.section { font-size: 16px; font-weight: 600; margin: 24px 0 8px; }
+body { font-size: 14px; }
 .notice { display: flex; gap: 8px; padding: 8px 12px; border-radius: 6px; font-size: 12px; }
-.notice--warn { color: var(--warn); background: var(--warn-soft); border: 1px solid var(--warn-border); } /* 先頭に注意のアイコンを置く */
+.notice--warn { color: var(--warn); background: var(--warn-soft); border: 1px solid var(--warn-border); }
 table th { font-size: 12px; color: var(--fg-muted); white-space: nowrap; text-align: left; }
 table td.num { text-align: right; font-variant-numeric: tabular-nums; }
-.hint { text-decoration: underline dotted; cursor: help; } /* 押すと説明が出る。長い列見出しは短い見出しにこれを付けて説明を出している */
+.hint { text-decoration: underline dotted; cursor: help; }
+```
+
+既存の「貸し出しの一覧」の画面（抜粋）：
+
+```html
+<h2 class="section">今月の貸し出し</h2>
+<div class="notice notice--warn"><svg class="icon icon-warn"></svg>駅前の置き場は 3 月 10 日まで工事のため、返却を受け付けません</div>
+<table>
+  <tr>
+    <th>自転車</th>
+    <th><span class="hint" data-tip="貸し出しから返却までの時間の平均（返却済みのみ）">平均の貸出時間</span></th>
+    <th>状態</th>
+  </tr>
+  <tr>
+    <td>駅前 3 号</td>
+    <td class="num">2.4 時間</td>
+    <td>貸出中</td>
+  </tr>
+</table>
 ```
 
 足したモックの抜粋：
 
 ```html
+<style>
+  th.wrap { white-space: normal; }
+</style>
 <table>
   <tr>
     <th>自転車</th>
-    <th style="white-space: normal">直近 30 日に貸し出した回数（返却済みのみ）</th>
+    <th class="wrap">直近 30 日に貸し出した回数（返却済みのみ）</th>
     <th>整備の予定</th>
   </tr>
   <tr>
     <td>駅前 12 号</td>
     <td>112</td>
     <td>
-      <p style="color: #e8590c; font-size: 13px; margin: 6px 0">部品の在庫が少ないため、今は予約できません</p>
+      <p style="color: var(--warn); font-size: 12px; margin: 6px 0">部品の在庫が少ないため、今は予約できません</p>
     </td>
   </tr>
 </table>

@@ -25,16 +25,37 @@ allowed_tools: [Read, Glob, Grep, Skill]
 
 どの行も同じ 14px・同じ色で、行と行の間は同じ 4px。ボタンは黒の主ボタン。
 
-既存の画面の型（抜粋）：
+既存の画面（抜粋。CSS とマークアップ）：
 
-- 値の一覧：`dl.kv`（見出しは 12px の弱い文字、値は 14px。2 列の grid）。詳細の画面で使っている
-- 節の見出し：`h4.section`（12px・600・弱い文字、下に 4px）
-- 注意：`.notice--warn`（注意の色の地と枠、先頭にアイコン、12px）
-- 説明：`p.help`（12px の弱い文字）
-- 畳み：`button.disclosure`（12px、先頭に › 、開くと 90 度回る）
-- 開いた行の地：`--surface-raised`（行より一段明るい地）。中は上下 12px・左右 24px
-- 確認してから実行する既存の画面（「一括の取り消し」のパネル）：上から 値の一覧 → 注意 → 説明 → 下の帯の右に「キャンセル」（枠のボタン）と実行の主ボタン
-- 一覧の行の右端のボタンは、枠の小さいボタン。主ボタンは 1 画面に 1 つ
-- 余白の刻み：4, 8, 12, 16, 24px
+```css
+/* 余白の刻み：4, 8, 12, 16, 24px */
+:root { --surface: #f6f6f6; --surface-raised: #fbfbfb; --fg-muted: #666; --border: #e4e4e4; }
+dl.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; }
+dl.kv dt { font-size: 12px; color: var(--fg-muted); }
+dl.kv dd { font-size: 14px; margin: 0; }
+h4.section { font-size: 12px; font-weight: 600; color: var(--fg-muted); margin: 0 0 4px; }
+.notice--warn { display: flex; gap: 8px; padding: 8px 12px; font-size: 12px; /* 注意の色の地と枠 */ }
+p.help { font-size: 12px; color: var(--fg-muted); }
+button.disclosure { font-size: 12px; } /* 先頭に ›。開くと 90 度回る */
+tr.expanded > td { background: var(--surface-raised); padding: 12px 24px; }
+.stack-16 > * + * { margin-top: 16px; }
+.actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border); }
+```
+
+```html
+<!-- 「予約の詳細」の画面 -->
+<dl class="kv"><dt>部屋</dt><dd>第 1 会議室</dd><dt>時間</dt><dd>3 月 2 日 14:00–15:00</dd></dl>
+
+<!-- 「一括の取り消し」：一覧の上のボタンで開くパネル -->
+<section class="panel stack-16">
+  <dl class="kv"><dt>取り消す予約</dt><dd>5 件</dd><dt>通知する人</dt><dd>12 人</dd></dl>
+  <div class="notice--warn"><svg class="icon-warn"></svg>2 件は今日の予約のため、出席者に直接知らせてください</div>
+  <p class="help">取り消した予約は戻せません。</p>
+  <div class="actions"><button class="btn-outline">キャンセル</button><button class="btn-primary">5 件を取り消す</button></div>
+</section>
+
+<!-- 一覧の行 -->
+<tr><td>週次の定例</td><td class="num">8 回</td><td><button class="btn-outline btn-sm">開く</button></td></tr>
+```
 
 この作業場所には書き込めないので、直す所を返答に出して。
