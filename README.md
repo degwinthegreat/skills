@@ -13,7 +13,7 @@ Claude Code などのエージェントで使うスキルを置くリポジト�
 /plugin install kstack@kstack
 ```
 
-1つの plugin（`kstack`）に、intent-skill、cognitive-surrender、write-agent-rules、intent-spec、create-frontier-team が入っています。plugin のスキルには plugin の名前が付くので、`/kstack:intent-skill`、`/kstack:cognitive-surrender`、`/kstack:write-agent-rules`、`/kstack:intent-spec`、`/kstack:create-frontier-team` で呼びます。
+1つの plugin（`kstack`）に、intent-skill、cognitive-surrender、write-agent-rules、intent-spec、create-frontier-team、ui-copy が入っています。plugin のスキルには plugin の名前が付くので、`/kstack:intent-skill`、`/kstack:cognitive-surrender`、`/kstack:write-agent-rules`、`/kstack:intent-spec`、`/kstack:create-frontier-team`、`/kstack:ui-copy` で呼びます。
 
 ### npx skills
 
@@ -23,9 +23,10 @@ npx skills add degwinthegreat/skills --skill cognitive-surrender
 npx skills add degwinthegreat/skills --skill write-agent-rules
 npx skills add degwinthegreat/skills --skill intent-spec
 npx skills add degwinthegreat/skills --skill create-frontier-team
+npx skills add degwinthegreat/skills --skill ui-copy
 ```
 
-どれも1つだけで動きます。こちらは `/intent-skill`、`/cognitive-surrender`、`/write-agent-rules`、`/intent-spec`、`/create-frontier-team` で呼びます。
+どれも1つだけで動きます。こちらは `/intent-skill`、`/cognitive-surrender`、`/write-agent-rules`、`/intent-spec`、`/create-frontier-team`、`/ui-copy` で呼びます。
 
 ### 手で置く
 
@@ -39,8 +40,9 @@ ln -s "$(pwd)/skills/cognitive-surrender" ~/.claude/skills/cognitive-surrender
 ln -s "$(pwd)/skills/write-agent-rules" ~/.claude/skills/write-agent-rules
 ln -s "$(pwd)/skills/intent-spec" ~/.claude/skills/intent-spec
 ln -s "$(pwd)/skills/create-frontier-team" ~/.claude/skills/create-frontier-team
+ln -s "$(pwd)/skills/ui-copy" ~/.claude/skills/ui-copy
 # またはコピー
-cp -R skills/intent-skill skills/cognitive-surrender skills/write-agent-rules skills/intent-spec skills/create-frontier-team ~/.claude/skills/
+cp -R skills/intent-skill skills/cognitive-surrender skills/write-agent-rules skills/intent-spec skills/create-frontier-team skills/ui-copy ~/.claude/skills/
 ```
 
 plugin と手で置いたものの両方があると、両方が読み込まれます。どちらか1つにしてください。
@@ -101,6 +103,15 @@ v0 の試作で、まだ使っていません。intent-skill の「作る」の�
 - [SKILL.md](create-frontier-team/SKILL.md)：冒頭の仕様（作るきっかけ、ユースケース、成功の定義、避けたい失敗）、判断の材料、進め方
 - [canvas.html](create-frontier-team/canvas.html)：決まった描画。見せ方は[図の設計書](docs/specs/frontier-canvas.md)で決め、[tests/canvas/](tests/canvas/run.mjs) の試験（`node tests/canvas/run.mjs`、headless の Chrome を使う）で確かめる
 - 評価のケース：[evals/](evals/README.md) の `frontier-` で始まる6本
+
+v0 の試作で、まだ使っていません。intent-skill の「作る」の手順で作りました。人が名前で呼ぶスキルです（`disable-model-invocation: true`）。ほかのスキルのファイルを読まないので、1つだけでも入れられます。
+
+## ui-copy
+
+画面の文言（見出し・ボタン・説明文・空の状態・札）を書く・直すスキルです。AI が作ったモックには、札やカードに毎回作るレポートのような文、「〜した方がよさそう」のような推量の語尾、「関門」のような作った語、製品に無い操作のボタン、「生成中」のような進み具合の作り話が入りがちです。ui-copy は、書く前にそのリポジトリの UI の文字列を grep して既存の語と調子に寄せ、状態と製品にある次の操作が分かる形にします。材料で決まらない基準や操作は作らず、問いとして返します。
+
+- [SKILL.md](ui-copy/SKILL.md)：冒頭の仕様（作るきっかけ、ユースケース、成功の定義、避けたい失敗と直す前後の例）、判断の材料、進め方
+- 評価のケース：[evals/](evals/README.md) の `copy-` で始まる6本
 
 v0 の試作で、まだ使っていません。intent-skill の「作る」の手順で作りました。人が名前で呼ぶスキルです（`disable-model-invocation: true`）。ほかのスキルのファイルを読まないので、1つだけでも入れられます。
 
