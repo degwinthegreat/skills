@@ -13,7 +13,7 @@ Claude Code などのエージェントで使うスキルを置くリポジト�
 /plugin install kstack@kstack
 ```
 
-1つの plugin（`kstack`）に、intent-skill、cognitive-surrender、write-agent-rules、intent-spec、create-frontier-team、ui-copy、ui-extend が入っています。plugin のスキルには plugin の名前が付くので、`/kstack:intent-skill`、`/kstack:cognitive-surrender`、`/kstack:write-agent-rules`、`/kstack:intent-spec`、`/kstack:create-frontier-team`、`/kstack:ui-copy`、`/kstack:ui-extend` で呼びます。
+1つの plugin（`kstack`）に、intent-skill、cognitive-surrender、write-agent-rules、intent-spec、create-frontier-team、ui-copy、ui-extend、ui-design、ui-tasty が入っています。plugin のスキルには plugin の名前が付くので、`/kstack:intent-skill`、`/kstack:cognitive-surrender`、`/kstack:write-agent-rules`、`/kstack:intent-spec`、`/kstack:create-frontier-team`、`/kstack:ui-copy`、`/kstack:ui-extend`、`/kstack:ui-design`、`/kstack:ui-tasty` で呼びます。
 
 ### npx skills
 
@@ -25,9 +25,11 @@ npx skills add degwinthegreat/skills --skill intent-spec
 npx skills add degwinthegreat/skills --skill create-frontier-team
 npx skills add degwinthegreat/skills --skill ui-copy
 npx skills add degwinthegreat/skills --skill ui-extend
+npx skills add degwinthegreat/skills --skill ui-design
+npx skills add degwinthegreat/skills --skill ui-tasty
 ```
 
-どれも1つだけで動きます。こちらは `/intent-skill`、`/cognitive-surrender`、`/write-agent-rules`、`/intent-spec`、`/create-frontier-team`、`/ui-copy`、`/ui-extend` で呼びます。
+どれも1つだけで動きます。こちらは `/intent-skill`、`/cognitive-surrender`、`/write-agent-rules`、`/intent-spec`、`/create-frontier-team`、`/ui-copy`、`/ui-extend`、`/ui-design`、`/ui-tasty` で呼びます。
 
 ### 手で置く
 
@@ -43,8 +45,10 @@ ln -s "$(pwd)/skills/intent-spec" ~/.claude/skills/intent-spec
 ln -s "$(pwd)/skills/create-frontier-team" ~/.claude/skills/create-frontier-team
 ln -s "$(pwd)/skills/ui-copy" ~/.claude/skills/ui-copy
 ln -s "$(pwd)/skills/ui-extend" ~/.claude/skills/ui-extend
+ln -s "$(pwd)/skills/ui-design" ~/.claude/skills/ui-design
+ln -s "$(pwd)/skills/ui-tasty" ~/.claude/skills/ui-tasty
 # またはコピー
-cp -R skills/intent-skill skills/cognitive-surrender skills/write-agent-rules skills/intent-spec skills/create-frontier-team skills/ui-copy skills/ui-extend ~/.claude/skills/
+cp -R skills/intent-skill skills/cognitive-surrender skills/write-agent-rules skills/intent-spec skills/create-frontier-team skills/ui-copy skills/ui-extend skills/ui-design skills/ui-tasty ~/.claude/skills/
 ```
 
 plugin と手で置いたものの両方があると、両方が読み込まれます。どちらか1つにしてください。
@@ -122,9 +126,34 @@ v0 の試作で、まだ使っていません。intent-skill の「作る」の�
 既存の製品の画面に機能を足すときのスキルです。機能を足し続けると、足した所だけがその場で決めた色・大きさ・余白になり、表の見出しが折れて列がそろわない、注意がその画面だけの文字色になる、開いた行の中に種類の違う物が段差なく並ぶ、といった場当たりの見た目になりがちです。ui-extend は、足す前にその製品の既存の画面から型（部品、余白の刻み、文字の段、色の役割、表と一覧の作り、状態の出し方、ボタンの置き場）を集め、情報の段（主・従・補足）を決めてから、型の組み合わせで作ります。足した後は、隣の既存の画面と並べて撮り、そろっていない所を直します。型が無い所は作らずに問いとして返します。文言は ui-copy で扱います。
 
 - [SKILL.md](ui-extend/SKILL.md)：集めるもの、規則、返し方
-- 評価のケース：[evals/](evals/README.md) の `extend-` で始まる3本（成功の定義はここに置く）
+- 評価のケース：[evals/](evals/README.md) の `extend-` で始まる4本（成功の定義はここに置く）
 
 v0 の試作で、まだ使っていません。intent-skill の「作る」の手順で作りました。人が名前で呼ぶスキルです（`disable-model-invocation: true`）。ほかのスキルのファイルを読まないので、1つだけでも入れられます。
+
+## ui-design
+
+サイトの見た目の方向を決めるスキルです。ui-design は、聞く前に既存の画面・コード・DESIGN.md を読み、新しいサイトなら渡された材料（中身、ブランドの決まり、変えてはいけないもの）を読みます。次に、ページごとに利用者のニーズを「誰が、どんなときに、何をしたい」の1文で書き、見た目より先に、中身をまとまりに分けて視線の順を決めます。既存の画面があれば撮って、まとまり・視線の順・段の強さを、証拠を添えて診断します。そのうえで、まとまりと中身は同じまま方向だけを変えた動くモックを2〜3案出し、人に選ばせます。スキルは案を選びません。選ばれた案は、直しを頼まれれば磨きます。選んだ方向は [DESIGN.md の形式](https://github.com/google-labs-code/design.md)（frontmatter のトークンと公式の節順）で書きます。既存の画面が無い新しいサイトでも、作り直し・情報設計の診断・既存の DESIGN.md への型の差分追加にも使えます。
+
+- [SKILL.md](ui-design/SKILL.md)：集めるもの、進め方、返し方
+- 評価のケース：[evals/](evals/README.md) の `design-` で始まる3本（成功の定義はここに置く）
+
+## ui-tasty
+
+ui-design が決めた DESIGN.md を正にして、ページを作る・作り直す・足すスキルです。値は DESIGN.md からコードの1か所に入れ、まとまりと視線の順は DESIGN.md のとおりに組み、画面状態（空・読み込み・エラー・長文）と操作状態（hover・focus 等）まで作ります。作ったページは選ばれた案のモックと並べて撮り、DESIGN.md とのずれを直します。DESIGN.md に無い型が要るときは作らずに聞き、DESIGN.md は書き換えずに ui-design の差分更新へ戻す提案として返します。
+
+UI 系 4 スキルの使い分け：
+
+| やりたいこと | 使うスキル |
+| --- | --- |
+| 新規サイト・作り直しの方向決め、情報設計の診断、DESIGN.md の作成・差分追加 | `ui-design` |
+| DESIGN.md を正にしてページを作る・作り直す・足す | `ui-tasty` |
+| DESIGN.md が無く、既存製品の型をそのまま使って機能や画面を足す・統一感を見直す | `ui-extend` |
+| 見出し・ボタン・空・エラーなどの文言を書く・直す | `ui-copy` |
+
+- [SKILL.md](ui-tasty/SKILL.md)：集めるもの、規則、返し方
+- 評価のケース：[evals/](evals/README.md) の `tasty-` で始まる3本（成功の定義はここに置く）
+
+ui-design と ui-tasty は v0 の試作で、まだ使っていません。intent-skill の「作る」の手順で作りました。人が名前で呼ぶスキルです（`disable-model-invocation: true`）。ほかのスキルのファイルを読まないので、1つだけでも入れられます。
 
 ## 方針と決定の記録
 
