@@ -8,7 +8,7 @@
     {
       "name": "kstack",
       "source": "./",
-      "description": "このリポジトリのスキル（intent-skill、cognitive-surrender、write-agent-rules、intent-spec、create-frontier-team、ui-copy、ui-extend、ui-design、ui-tasty）を1つにまとめた plugin"
+      "description": "このリポジトリのスキル（intent-skill、cognitive-surrender、write-agent-rules、intent-spec、create-frontier-team、ui-copy、ui-extend、ui-design、ui-tasty、progress-share）を1つにまとめた plugin"
     }
   ]
 }
