@@ -13,7 +13,7 @@ Claude Code などのエージェントで使うスキルを置くリポジト�
 /plugin install kstack@kstack
 ```
 
-1つの plugin（`kstack`）に、intent-skill、cognitive-surrender、write-agent-rules、intent-spec、create-frontier-team、ui-copy、ui-extend、ui-design、ui-tasty が入っています。plugin のスキルには plugin の名前が付くので、`/kstack:intent-skill`、`/kstack:cognitive-surrender`、`/kstack:write-agent-rules`、`/kstack:intent-spec`、`/kstack:create-frontier-team`、`/kstack:ui-copy`、`/kstack:ui-extend`、`/kstack:ui-design`、`/kstack:ui-tasty` で呼びます。
+1つの plugin（`kstack`）に、intent-skill、cognitive-surrender、write-agent-rules、intent-spec、create-frontier-team、ui-copy、ui-extend、ui-design、ui-tasty、progress-share が入っています。plugin のスキルには plugin の名前が付くので、`/kstack:intent-skill`、`/kstack:cognitive-surrender`、`/kstack:write-agent-rules`、`/kstack:intent-spec`、`/kstack:create-frontier-team`、`/kstack:ui-copy`、`/kstack:ui-extend`、`/kstack:ui-design`、`/kstack:ui-tasty`、`/kstack:progress-share` で呼びます。
 
 ### npx skills
 
@@ -27,9 +27,10 @@ npx skills add degwinthegreat/skills --skill ui-copy
 npx skills add degwinthegreat/skills --skill ui-extend
 npx skills add degwinthegreat/skills --skill ui-design
 npx skills add degwinthegreat/skills --skill ui-tasty
+npx skills add degwinthegreat/skills --skill progress-share
 ```
 
-どれも1つだけで動きます。こちらは `/intent-skill`、`/cognitive-surrender`、`/write-agent-rules`、`/intent-spec`、`/create-frontier-team`、`/ui-copy`、`/ui-extend`、`/ui-design`、`/ui-tasty` で呼びます。
+どれも1つだけで動きます。こちらは `/intent-skill`、`/cognitive-surrender`、`/write-agent-rules`、`/intent-spec`、`/create-frontier-team`、`/ui-copy`、`/ui-extend`、`/ui-design`、`/ui-tasty`、`/progress-share` で呼びます。
 
 ### 手で置く
 
@@ -47,8 +48,9 @@ ln -s "$(pwd)/skills/ui-copy" ~/.claude/skills/ui-copy
 ln -s "$(pwd)/skills/ui-extend" ~/.claude/skills/ui-extend
 ln -s "$(pwd)/skills/ui-design" ~/.claude/skills/ui-design
 ln -s "$(pwd)/skills/ui-tasty" ~/.claude/skills/ui-tasty
+ln -s "$(pwd)/skills/progress-share" ~/.claude/skills/progress-share
 # またはコピー
-cp -R skills/intent-skill skills/cognitive-surrender skills/write-agent-rules skills/intent-spec skills/create-frontier-team skills/ui-copy skills/ui-extend skills/ui-design skills/ui-tasty ~/.claude/skills/
+cp -R skills/intent-skill skills/cognitive-surrender skills/write-agent-rules skills/intent-spec skills/create-frontier-team skills/ui-copy skills/ui-extend skills/ui-design skills/ui-tasty skills/progress-share ~/.claude/skills/
 ```
 
 plugin と手で置いたものの両方があると、両方が読み込まれます。どちらか1つにしてください。
@@ -154,6 +156,15 @@ UI 系 4 スキルの使い分け：
 - 評価のケース：[evals/](evals/README.md) の `tasty-` で始まる3本（成功の定義はここに置く）
 
 ui-design と ui-tasty は v0 の試作で、まだ使っていません。intent-skill の「作る」の手順で作りました。人が名前で呼ぶスキルです（`disable-model-invocation: true`）。ほかのスキルのファイルを読まないので、1つだけでも入れられます。
+
+## progress-share
+
+調べ・作り・運用の途中経過を、読み手にそのまま渡せる 1 枚の資料にするスキルです。AI に任せると、件数の表、失敗の細部、内部の語、決める前の案の枝まで載った、情報の多すぎる資料になりがちです。progress-share は、冒頭の 1 文を 2〜3 案から選び、何を目指して今どの段にいるかがその 1 文で分かるようにします。本文は読み手の問いの順（何をもとに決めたか、どう設計するか、分かったこと／まだ分からないこと、次の一手、決めてほしいこと）に並べ、読み手の判断を変えないものは外して、隣のファイルに残します。量は空白を除いて 2000 字までです。前回の共有があれば、前回からの変化と、前回の相談への答え（答えが無いものは「待ち」）を書きます。決めてほしいことが無い回は、無いと書きます。PR の本文は ja-pr、画面の文言は ui-copy で扱います。
+
+- [SKILL.md](progress-share/SKILL.md)：集めるもの、書き方、返し方
+- 評価のケース：[evals/](evals/README.md) の `progress-` で始まる3本（成功の定義はここに置く）
+
+v0 の試作で、まだ使っていません。intent-skill の「作る」の手順で作りました。人が名前で呼ぶスキルです（`disable-model-invocation: true`）。ほかのスキルのファイルを読まないので、1つだけでも入れられます。
 
 ## 方針と決定の記録
 
